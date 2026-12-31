@@ -250,6 +250,7 @@ footer{border-top:1px solid rgba(27,38,56,.7); padding:26px clamp(16px,4vw,44px)
 .m-acts{display:flex; gap:10px; flex-wrap:wrap}
 .btn.danger{color:#fda4af; border-color:rgba(251,113,133,.32)}
 .btn.danger:hover{background:rgba(251,113,133,.1); border-color:rgba(251,113,133,.5)}
+.btn.danger.armed{background:rgba(251,113,133,.16); color:#fecdd3; border-color:rgba(251,113,133,.6)}
 .btn:disabled{opacity:.4; cursor:not-allowed}
 .mlist{display:grid; gap:14px}
 .mcard{
@@ -725,6 +726,12 @@ footer{border-top:1px solid rgba(27,38,56,.7); padding:26px clamp(16px,4vw,44px)
     });
 
     $("#mClear").disabled = !list.length;
+    if (!list.length) {
+      clearArmed = false;
+      clearTimeout(clearTimer);
+      $("#mClear").textContent = "Clear all";
+      $("#mClear").classList.remove("armed");
+    }
     $("#mExport").disabled = !list.length;
   }
 
@@ -737,10 +744,26 @@ footer{border-top:1px solid rgba(27,38,56,.7); padding:26px clamp(16px,4vw,44px)
     window.scrollTo(0, 0);
   }
 
+  var clearArmed = false, clearTimer = null;
   function clearMistakes() {
-    if (!mistakeCount()) return;
     var n = mistakeCount();
-    if (!window.confirm("Remove all " + n + " saved mistakes? This cannot be undone.")) return;
+    if (!n) return;
+    var btn = $("#mClear");
+    if (!clearArmed) {
+      clearArmed = true;
+      btn.textContent = "Tap again to clear " + n;
+      btn.classList.add("armed");
+      clearTimer = setTimeout(function () {
+        clearArmed = false;
+        btn.textContent = "Clear all";
+        btn.classList.remove("armed");
+      }, 4000);
+      return;
+    }
+    clearTimeout(clearTimer);
+    clearArmed = false;
+    btn.textContent = "Clear all";
+    btn.classList.remove("armed");
     store.mistakes = {};
     save();
     renderMistakeBadge();
