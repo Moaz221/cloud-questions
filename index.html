@@ -226,6 +226,10 @@ footer{border-top:1px solid rgba(27,38,56,.7); padding:26px clamp(16px,4vw,44px)
 }
 .fb.no .ansline .atext{color:#e8eefb}
 
+.btn:focus{outline:none}
+.btn:focus-visible{outline:2px solid #a5f3fc; outline-offset:3px}
+.opt:focus-visible{outline:2px solid #a5f3fc; outline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -461,7 +465,6 @@ footer{border-top:1px solid rgba(27,38,56,.7); padding:26px clamp(16px,4vw,44px)
     if (chosen != null) showFeedback(c, chosen);
 
     $("#next").textContent = session.pos === n - 1 ? "See results" : "Next";
-    $("#next").focus({ preventScroll: true });
   }
 
   function answer(c, idx) {
