@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Computing · Question Bank</title>
+<meta name="description" content="144 questions from all 7 Cloud Computing lectures, graded instantly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d; --bg2:#080c16; --panel:#0b1220; --panel2:#0e1728;
+  --line:#1b2638; --line2:#26344c;
+  --txt:#e8eefb; --mut:#93a3bd; --dim:#64748b;
+  --acc:#22d3ee; --acc2:#38bdf8; --ok:#34d399; --bad:#fb7185;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--txt);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; line-height:1.55;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(900px 520px at 12% -10%, rgba(34,211,238,.13), transparent 60%),
+    radial-gradient(800px 480px at 92% 8%, rgba(56,189,248,.08), transparent 62%),
+    linear-gradient(180deg,#05070d 0%, #05070d 40%, #060a12 100%);
+}
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 72%);
+}
+.wrap{position:relative; z-index:1}
+h1,h2,h3,.brand,.num,.btn,.stat b{font-family:'Space Grotesk','Inter',system-ui,sans-serif; letter-spacing:-.01em}
+a{color:inherit; text-decoration:none}
+.hidden{display:none !important}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  gap:16px; padding:14px clamp(16px,4vw,44px);
+  background:rgba(5,7,13,.72); backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(27,38,56,.7);
+}
+.brand{display:flex; align-items:center; gap:10px; font-weight:600; font-size:15px; white-space:nowrap}
+.brand .dot{
+  width:9px;height:9px;border-radius:50%;background:var(--acc);
+  box-shadow:0 0 0 4px rgba(34,211,238,.12), 0 0 18px 2px rgba(34,211,238,.7);
+}
+.brand span.sub{color:var(--dim); font-weight:400; font-family:'Inter',sans-serif; font-size:13px}
+.nav-links{display:flex; align-items:center; gap:8px}
+.nav-links button{
+  white-space:nowrap; background:transparent; border:1px solid transparent; color:var(--mut);
+  font:inherit; font-size:13.5px; padding:7px 12px; border-radius:10px; cursor:pointer;
+}
+.nav-links button:hover{color:var(--txt); background:rgba(255,255,255,.04); border-color:var(--line)}
+.chip{
+  font-size:12.5px; color:var(--acc); border:1px solid rgba(34,211,238,.28);
+  background:rgba(34,211,238,.07); padding:6px 11px; border-radius:999px; white-space:nowrap;
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative; overflow:hidden; padding:clamp(56px,9vw,110px) clamp(16px,4vw,44px) clamp(40px,6vw,72px)}
+#net{
+  position:absolute; inset:0; width:100%; height:100%; opacity:.8;
+  -webkit-mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 34%, #000 66%);
+  mask-image:linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 34%, #000 66%);
+}
+.hero-inner{position:relative; max-width:1080px; margin:0 auto}
+.kicker{
+  display:inline-flex; align-items:center; gap:9px; margin:0 0 22px;
+  font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--acc);
+  border:1px solid rgba(34,211,238,.25); background:rgba(34,211,238,.06);
+  padding:7px 13px; border-radius:999px;
+}
+.hero h1{
+  margin:0 0 20px; font-size:clamp(38px,7.4vw,74px); line-height:1.02; font-weight:600;
+  letter-spacing:-.03em;
+}
+.hero h1 .grad{
+  background:linear-gradient(96deg,#22d3ee 0%,#38bdf8 42%,#a5f3fc 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 0 26px rgba(34,211,238,.28));
+}
+.lede{max-width:56ch; color:var(--mut); font-size:clamp(15px,1.6vw,17.5px); margin:0 0 30px}
+.cta{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:38px}
+.btn{
+  font:inherit; font-size:14.5px; font-weight:600; cursor:pointer; border-radius:12px;
+  padding:13px 22px; border:1px solid transparent; transition:transform .16s ease, box-shadow .2s ease, background .2s ease, border-color .2s;
+}
+.btn:active{transform:translateY(1px)}
+.btn.primary{
+  color:#04141a; background:linear-gradient(180deg,#4fe3f5,#22d3ee);
+  box-shadow:0 8px 30px -10px rgba(34,211,238,.75), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.btn.primary:hover{box-shadow:0 12px 40px -10px rgba(34,211,238,.9)}
+.btn.ghost{color:var(--txt); background:rgba(255,255,255,.03); border-color:var(--line2)}
+.btn.ghost:hover{background:rgba(255,255,255,.06); border-color:#33425c}
+.stats{display:flex; flex-wrap:wrap; gap:26px}
+.stat b{display:block; font-size:clamp(20px,2.6vw,26px); font-weight:600}
+.stat span{font-size:12.5px; color:var(--dim); letter-spacing:.04em; text-transform:uppercase}
+
+/* ---------- lectures ---------- */
+.lectures{padding:0 clamp(16px,4vw,44px) 90px; max-width:1180px; margin:0 auto}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:0 0 24px}
+.sec-head h2{margin:0; font-size:clamp(22px,3vw,30px); font-weight:600}
+.sec-head p{margin:0; color:var(--dim); font-size:13.5px}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(285px,1fr)); gap:16px}
+.card{
+  position:relative; text-align:left; cursor:pointer; color:inherit;
+  background:linear-gradient(180deg,rgba(14,23,40,.92),rgba(9,15,26,.92));
+  border:1px solid var(--line); border-radius:var(--r); padding:22px 22px 18px;
+  transition:border-color .2s, transform .2s, box-shadow .25s;
+  overflow:hidden;
+}
+.card::after{
+  content:""; position:absolute; inset:0; border-radius:var(--r); pointer-events:none;
+  background:radial-gradient(420px 160px at 50% -30%, rgba(34,211,238,.14), transparent 70%);
+  opacity:0; transition:opacity .25s;
+}
+.card:hover{border-color:#2b3d59; transform:translateY(-3px); box-shadow:0 18px 44px -26px rgba(0,0,0,.9)}
+.card:hover::after{opacity:1}
+.card .num{
+  display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
+  border-radius:10px; font-size:14px; font-weight:600; color:var(--acc);
+  background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.24); margin-bottom:16px;
+}
+.card h3{margin:0 0 6px; font-size:18px; font-weight:600; line-height:1.25}
+.card .deck{margin:0 0 14px; font-size:12.8px; color:var(--dim)}
+.tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; min-height:24px}
+.tag{font-size:11.5px; color:#a9bad3; background:rgba(255,255,255,.035); border:1px solid var(--line); padding:3px 9px; border-radius:999px}
+.card-foot{display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:12.5px; color:var(--mut)}
+.ring{display:flex; align-items:center; gap:8px}
+.bar{height:4px; background:#131d2e; border-radius:99px; overflow:hidden; flex:1}
+.bar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#22d3ee,#67e8f9); border-radius:99px; transition:width .3s}
+.mini{flex:1; max-width:120px}
+
+/* ---------- quiz ---------- */
+.quiz{max-width:820px; margin:0 auto; padding:34px clamp(16px,4vw,44px) 90px}
+.quiz-top{display:flex; align-items:center; gap:14px; margin-bottom:18px}
+.back{background:none; border:1px solid var(--line); color:var(--mut); font:inherit; font-size:13px; padding:8px 13px; border-radius:10px; cursor:pointer}
+.back:hover{color:var(--txt); border-color:var(--line2)}
+.quiz-title{font-weight:600; font-size:14.5px; flex:1; text-align:center}
+.quiz-count{font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums}
+.progress{height:5px; background:#111a29; border-radius:99px; overflow:hidden; margin-bottom:26px}
+.progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,#22d3ee,#67e8f9); transition:width .35s cubic-bezier(.4,0,.2,1)}
+.qcard{
+  background:linear-gradient(180deg,rgba(14,23,40,.95),rgba(8,13,23,.95));
+  border:1px solid var(--line); border-radius:22px; padding:clamp(20px,3.4vw,34px);
+  box-shadow:0 30px 70px -50px #000;
+}
+.qmeta{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px}
+.qmeta .lect{font-size:12px; color:var(--acc); letter-spacing:.1em; text-transform:uppercase}
+.qmeta .pos{font-size:12.5px; color:var(--dim)}
+.qtext{margin:0 0 22px; font-size:clamp(17px,2.3vw,21px); line-height:1.4; font-weight:500; letter-spacing:-.01em}
+.opts{display:grid; gap:10px}
+.opt{
+  display:flex; align-items:flex-start; gap:13px; width:100%; text-align:left; cursor:pointer;
+  background:rgba(255,255,255,.022); border:1px solid var(--line); color:var(--txt);
+  font:inherit; font-size:15px; line-height:1.45; padding:14px 16px; border-radius:14px;
+  transition:border-color .16s, background .16s, transform .12s;
+}
+.opt:hover:not(:disabled){border-color:#33455f; background:rgba(255,255,255,.045)}
+.opt:disabled{cursor:default}
+.opt .k{
+  flex:0 0 26px; height:26px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+  font-size:12.5px; font-weight:600; color:var(--mut); background:rgba(255,255,255,.05); border:1px solid var(--line);
+}
+.opt.right{border-color:rgba(52,211,153,.55); background:rgba(52,211,153,.10)}
+.opt.right .k{color:#052e22; background:#34d399; border-color:#34d399}
+.opt.wrong{border-color:rgba(251,113,133,.5); background:rgba(251,113,133,.09)}
+.opt.wrong .k{color:#3b0713; background:#fb7185; border-color:#fb7185}
+.opt.dim{opacity:.55}
+.fb{margin-top:18px; border-radius:14px; padding:14px 16px; font-size:14.5px; display:none; border:1px solid transparent}
+.fb.show{display:block; animation:rise .22s ease}
+.fb.ok{background:rgba(52,211,153,.08); border-color:rgba(52,211,153,.3)}
+.fb.no{background:rgba(251,113,133,.07); border-color:rgba(251,113,133,.28)}
+.fb b{display:block; margin-bottom:4px; font-size:13px; letter-spacing:.06em; text-transform:uppercase}
+.fb.ok b{color:#6ee7b7}
+.fb.no b{color:#fda4af}
+.fb p{margin:0; color:#cdd9ec}
+.qacts{display:flex; justify-content:flex-end; gap:10px; margin-top:22px}
+@keyframes rise{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+
+/* ---------- summary ---------- */
+.summary{max-width:720px; margin:0 auto; padding:72px clamp(16px,4vw,44px) 90px; text-align:center; min-height:58vh}
+.score{font-family:'Space Grotesk',sans-serif; font-size:clamp(52px,11vw,86px); font-weight:600; line-height:1; margin:18px 0 6px}
+.score .pct{font-size:.42em; color:var(--dim); margin-left:6px}
+.summary h2{margin:0 0 10px; font-size:clamp(20px,3vw,26px)}
+.summary p{color:var(--mut); margin:0 auto 30px; max-width:46ch}
+.sacts{display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+footer{border-top:1px solid rgba(27,38,56,.7); padding:26px clamp(16px,4vw,44px); color:var(--dim); font-size:12.5px; text-align:center}
+@media (max-width:640px){
+  .nav{padding:11px 14px; gap:8px}
+  .brand{font-size:13.5px; gap:8px}
+  .brand span.sub{display:none}
+  .nav-links{gap:4px}
+  .nav-links button{padding:6px 7px; font-size:12.5px}
+  .chip{padding:5px 9px; font-size:12px}
+  .chip .w{display:none}
+  .stats{gap:18px}
+  .card{padding:18px}
+  .hero{padding-top:44px}
+  .qacts .btn{width:100%}
+}
+@media (max-width:400px){
+  .nav-links #navLect{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important}
+  html{scroll-behavior:auto}
+}
+
+.chip b{font-weight:600}
+.ansline{display:flex; align-items:flex-start; gap:9px; margin:2px 0 8px; font-size:14.5px; color:#e8eefb}
+.ansline .akey{
+  flex:0 0 22px; height:22px; border-radius:6px; display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:700; color:#052e22; background:#34d399;
+}
+.fb.no .ansline .atext{color:#e8eefb}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <div class="brand"><span class="dot"></span>Cloud Computing<span class="sub">Question Bank</span></div>
+    <div class="nav-links">
+      <span class="chip" id="chip"><b id="chipCount">0 / 144</b><span class="w"> answered</span></span>
+      <button type="button" id="navLect">Lectures</button>
+      <button type="button" id="navMix">Random mix</button>
+    </div>
+  </header>
+
+  <div id="home">
+    <section class="hero">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="kicker">Cloud Computing · Final revision</p>
+        <h1>Every lecture.<br><span class="grad">Its own questions.</span></h1>
+        <p class="lede">144 questions written from all 7 lectures in your Cloud Computing folder. Answer, get graded the moment you pick, and keep the ones you miss for another pass.</p>
+        <div class="cta">
+          <button class="btn primary" type="button" id="startL1">Start with Lecture 1</button>
+          <button class="btn ghost" type="button" id="startMix">Random mix of 20</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="sLect">7</b><span>Lectures</span></div>
+          <div class="stat"><b id="sTotal">144</b><span>Questions</span></div>
+          <div class="stat"><b id="sDone">0</b><span>Answered</span></div>
+          <div class="stat"><b id="sAcc">—</b><span>Accuracy</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lectures" id="lectures">
+      <div class="sec-head">
+        <h2>Lectures</h2>
+        <p>Pick a lecture to start its questions</p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </div>
+
+  <main class="quiz hidden" id="quiz">
+    <div class="quiz-top">
+      <button class="back" type="button" id="back">&larr; Lectures</button>
+      <div class="quiz-title" id="quizTitle"></div>
+      <div class="quiz-count" id="quizCount"></div>
+    </div>
+    <div class="progress"><i id="barFill"></i></div>
+    <article class="qcard">
+      <div class="qmeta">
+        <span class="lect" id="qLect"></span>
+        <span class="pos" id="qPos"></span>
+      </div>
+      <h2 class="qtext" id="qText"></h2>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <div class="qacts">
+        <button class="btn primary" type="button" id="next">Next</button>
+      </div>
+    </article>
+  </main>
+
+  <section class="summary hidden" id="summary">
+    <h2 id="sumTitle">Results</h2>
+    <div class="score" id="scoreNum"></div>
+    <p id="sumText"></p>
+    <div class="sacts" id="sacts"></div>
+  </section>
+
+  <footer>Built from the Cloud Computing lecture folder · answers are saved in this browser</footer>
+</div>
+
+<script>window.CC_DATA = {"lectures":[{"id":"l1","num":1,"title":"Computing Paradigms","deck":"Lecture 1 · Cloud Computing Intro","topics":["On-premise","NIST characteristics","Deployment models","Service models"],"questions":[{"q":"In its simplest definition, cloud computing means:","o":["Running physical servers inside your own company","Connecting computers together without any network","Storing and accessing data and programs over the Internet from a remote location","Storing data only on a local hard drive"],"a":2,"why":"The lecture's simple definition is storing and accessing data and programs over the Internet from a remote location instead of your own computer's hard drive."},{"q":"Which company established AWS in 2002?","o":["Microsoft","Oracle","Amazon","IBM"],"a":2,"why":"AWS was established by Amazon in 2002, and in 2006 Amazon released Simple Storage Service (S3) and Elastic Compute Cloud (EC2)."},{"q":"Which of the following is NOT one of the five NIST cloud characteristics?","o":["Physical isolation","Resource pooling","Rapid elasticity","Measured service"],"a":0,"why":"The five NIST characteristics are on-demand self-service, broad network access, resource pooling, rapid elasticity and measured service. Physical isolation is not one of them."},{"q":"The pay-as-you-go feature of cloud computing is enabled by:","o":["Measured service","Broad network access","Resource pooling","On-premise hosting"],"a":0,"why":"Measured service quantifies usage (time, bandwidth, data), and that measurement is what makes pay-as-you-go possible."},{"q":"Gmail is an example of which cloud service model?","o":["IaaS","SaaS","On-premise","PaaS"],"a":1,"why":"SaaS delivers a complete application to the user; the provider runs the application, data, platform and infrastructure."},{"q":"In a public cloud deployment, resources are:","o":["Managed entirely by the customer","Located on-premises","Exclusively used by a single organization","Shared by multiple organizations"],"a":3,"why":"In a public cloud the systems and resources live at an external provider and are shared, on-demand resources used by many organizations."},{"q":"Which deployment model offers the greatest level of control over data and security?","o":["Public cloud","Private cloud","Hybrid cloud","Community cloud"],"a":1,"why":"A private cloud is built, managed and owned by a single organization in its own data centers, so it gives the most control over data, security and management."},{"q":"On-demand self-service means:","o":["Users must call support to get resources","Services are available only during working hours","Consumers can request and receive services without an administrator fulfilling the request manually","An administrator must approve every request"],"a":2,"why":"Both the request and the fulfilment are automated, so no administrator or support staff has to process the request by hand."},{"q":"Resource pooling is often achieved using:","o":["Load shedding","Firewalls","Virtualization","Manual provisioning"],"a":2,"why":"Virtualization puts the resources of one physical system into a pool that many virtual systems can share."},{"q":"A company keeps sensitive data in its own data center and uses a public provider to absorb traffic spikes. Which model is this?","o":["Hybrid cloud","Public cloud","Community cloud","Private cloud"],"a":0,"why":"Hybrid is a combination of two or more models; the clouds stay separate but are linked together."},{"q":"Which 2006 release gave developers virtual servers on demand from Amazon?","o":["Oracle Cloud","Amazon Elastic Compute Cloud (EC2)","IBM SmartCloud","Microsoft Azure"],"a":1,"why":"In 2006 Amazon released Simple Storage Service (S3) and Elastic Compute Cloud (EC2)."},{"q":"A community cloud is typically used by:","o":["Small individual users","A single large enterprise","The general public","Organizations with shared interests or requirements"],"a":3,"why":"A community cloud is semi-public: shared between a select group of organizations that want more privacy than a public cloud and shared responsibility for maintenance."},{"q":"In which service model is the customer responsible ONLY for applications and data?","o":["On-premise","PaaS","IaaS","SaaS"],"a":1,"why":"In PaaS the provider manages everything from the runtime down, so the customer keeps only the application and the data."},{"q":"Servers that automatically increase during a traffic peak and shrink afterward demonstrate:","o":["Measured service","Resource pooling","Rapid elasticity","Broad network access"],"a":2,"why":"Rapid elasticity is the ability to grow and shrink automatically to match demand; a trigger starts expansion and capacity shrinks when usage falls."},{"q":"In IaaS, which layers are managed by the provider?","o":["Operating system, Middleware, Runtime","Only Networking","Applications, Data, Runtime","Virtualization, Servers, Storage, Networking"],"a":3,"why":"IaaS replaces your data center: the provider runs virtualization, servers, storage and networking, and you manage everything from the operating system up."},{"q":"Which statement about a hybrid cloud is correct?","o":["It can only consist of private clouds","It can never include a public cloud","The clouds are mixed together into a single cloud","Each cloud stays separate, but they are linked together"],"a":3,"why":"The lecture is explicit that the clouds themselves are not mixed; each stays separate and they are linked together."},{"q":"Which deployment model is most suitable for applications with strict regulatory compliance requirements?","o":["Private cloud","Multi-cloud","Public cloud","Hybrid cloud"],"a":0,"why":"A private cloud gives the organization full control of its data and systems, which is what strict compliance requirements demand."},{"q":"Which statement best describes the difference between PaaS and IaaS?","o":["In PaaS the provider also manages the operating system, middleware and runtime, which the customer manages in IaaS","PaaS provides only networking","They have identical responsibilities","The customer manages the operating system in PaaS but not in IaaS"],"a":0,"why":"IaaS stops at the virtualization layer; PaaS goes higher and also runs the operating system, middleware and runtime, leaving the customer the application and data."},{"q":"According to the broad network access characteristic, cloud services should:","o":["Require special dedicated hardware on the client side","Be accessible only from inside the company network","Work only on desktop computers","Be accessible from a wide variety of client devices over a basic network connection"],"a":3,"why":"Broad network access means a basic network connection is enough and any device works: laptop, tablet or smartphone."},{"q":"A startup wants to build and deploy an app quickly without managing servers, the operating system or the runtime, while keeping control of its code and data. Which model fits best?","o":["IaaS","PaaS","On-premise","SaaS"],"a":1,"why":"PaaS supplies the platform (operating system, development tools, runtime) while the customer keeps the application and its data."}]},{"id":"l2","num":2,"title":"Cloud Architecture & Management","deck":"Lecture 2 · Architecture and Management","topics":["Architecture vs anatomy","Cloud structure","Application features","Migration","Microservices"],"questions":[{"q":"Layer 3 of the cloud architecture is mainly responsible for:","o":["Managing and allocating cloud resources and services","Providing the browsers and devices that end users work on","Housing the physical servers, storage devices and cooling systems of the data center","Carrying user requests between the client device and the cloud over the Internet"],"a":0,"why":"The four architecture layers are user/client, network, cloud management and hardware resource; layer 3 is the cloud management layer."},{"q":"Which statement best distinguishes cloud anatomy from cloud architecture?","o":["Architecture is a part of anatomy because anatomy defines the whole technology stack","Anatomy describes the core structure of the cloud and is considered a part of the broader architecture","Anatomy is a hierarchical view covering every technology that depends on the cloud, while architecture only lists internal parts","They are two names for the same concept and can be used interchangeably"],"a":1,"why":"Anatomy is the structure of the cloud and may not include dependencies; architecture is the hierarchical view of the technology plus what it depends on, so anatomy is a part of architecture."},{"q":"Layer 1 of the cloud architecture, the user or client layer, contains:","o":["The physical servers and cooling systems","The devices and browsers through which end users reach the cloud","The management software that allocates resources","The virtualization software that splits physical servers"],"a":1,"why":"The layers are ordered by how the user reaches the cloud: layer 1 is the user/client layer, then network, then cloud management, then hardware resources."},{"q":"A cloud application that automatically adds and releases resources according to the current workload shows which feature?","o":["On-demand service","Heterogeneous cloud platform","Multitenancy","Elasticity"],"a":3,"why":"Elasticity is the ability to scale resources up and down with demand; on-demand is about requesting a resource, not about automatic scaling."},{"q":"One CRM application instance serves Company A, Company B and Company C, and each company has its own logically separated data and settings. This feature is called:","o":["Multitenancy","Heterogeneous cloud platform","Quantitative measurement","Elasticity"],"a":0,"why":"Multitenancy is one application instance serving many tenants with their data kept separate."},{"q":"A provider records the exact CPU hours, storage gigabytes and bandwidth each customer used in order to bill them. Which cloud application feature supports this?","o":["Quantitative measurement","Elasticity","Heterogeneous cloud platform","Multitenancy"],"a":0,"why":"Quantitative measurement is the metering of what each customer consumed, which the bill is then built on."},{"q":"What is the correct order of the cloud migration phases listed in the lecture?","o":["Provisioning, evaluation, migration strategy, prototyping, testing","Evaluation, prototyping, migration strategy, testing, provisioning","Migration strategy, evaluation, provisioning, prototyping, testing","Evaluation, migration strategy, prototyping, provisioning, testing"],"a":3,"why":"You evaluate first, choose a migration strategy, prototype, provision the resources, then test."},{"q":"Which of the following is NOT one of the cloud migration approaches mentioned in the lecture?","o":["Buying an existing cloud vendor","Migrating existing applications to the cloud","Converting the application into a desktop program","Starting from scratch with a cloud-native design"],"a":2,"why":"The four approaches are migrate existing applications, start from scratch, separate company, and buy an existing cloud vendor."},{"q":"A legacy ERP system is tightly coupled and performs poorly on virtual machines, so management decides to design and build a new system using cloud services instead. Which approach is this?","o":["Buy an existing cloud vendor","Migrate existing applications","Start from scratch","Separate company"],"a":2,"why":"Starting from scratch means building a new cloud-native system instead of lifting the existing one."},{"q":"In the monolithic Order class, what happens if ship_order() is called while the status is still PENDING?","o":["It prints a message that an unpaid order cannot be shipped and nothing is shipped","A runtime error is raised because the status must be PAID first","process_payment() is called automatically, then the order is shipped","The order is shipped anyway and the status becomes PAID"],"a":0,"why":"The method checks the status: only a PAID order is shipped, otherwise it prints that the order cannot ship."},{"q":"Which description fits a stand-alone application?","o":["It scales automatically using the resources of a cloud provider","It depends on a client-server model over a network","It runs on a single machine using only its own resources","It serves several tenants through one shared instance"],"a":2,"why":"A stand-alone application is built for a single system, uses only that machine's resources and is self-sustaining."},{"q":"In the microservices example, how does the Payment Service let the rest of the system know that a payment succeeded?","o":["By waiting until the Notification Service reads the payment table","By sending the customer's card details to the Shipping Service","By changing the status attribute of the Order object inside the same monolithic process","By making an API call to the Order Service to update the order status"],"a":3,"why":"Services are separate processes, so the payment service updates the order through an API call to the order service."},{"q":"Which of the following is a genuine disadvantage of microservices compared with a monolith?","o":["A small change forces the whole application to be rebuilt and redeployed as one unit","One service cannot be scaled without scaling every other service","More complex communication, monitoring and failure handling between services","All services must be written in one language and share a single database schema"],"a":2,"why":"Splitting an application into services buys independent scaling but adds network calls, monitoring and partial-failure handling."},{"q":"Why is a web application not automatically a cloud application?","o":["Web applications run on a single machine without any network connection","It only needs client-server communication; features such as elasticity and metering are not guaranteed","Cloud applications cannot be opened in a browser","Web applications can only be hosted on private clouds"],"a":1,"why":"A web application needs only client-server communication over a network; a cloud application must also show the cloud application features."},{"q":"Which network connectivity topic refers to communication between resources inside a public cloud provider's data centers?","o":["Path for Internet traffic","Intracloud networking","Private cloud access networking","Public cloud access networking"],"a":1,"why":"Intracloud networking covers traffic inside the provider's cloud; access networking covers reaching the cloud from outside."},{"q":"What does the heterogeneous cloud platform feature of cloud applications mean?","o":["Resources are provisioned only after the user requests them through a portal","The provider bills each customer according to measured resource consumption","Every tenant receives a dedicated copy of the whole application and database stack","The application can work across different cloud platforms and technologies"],"a":3,"why":"Heterogeneous means the application is not tied to one platform; it can run across different cloud platforms and technologies."},{"q":"According to the lecture, why is cloud management important?","o":["Because the cloud cannot run unless a stand-alone application is installed on every machine","Because architecture and anatomy are identical and must always be managed together","Because of the quality of service factors involved in the cloud","Because hardware resources sit on the user's own device and need local maintenance"],"a":2,"why":"Cloud management covers the management issues of the cloud, and it matters because of the quality of service factors involved."},{"q":"A company creates an independent entity to build and run the new cloud-based system, so the old organization keeps running unchanged. Which migration approach is this?","o":["Separate company","Start from scratch","Migrate existing applications","Buy an existing cloud vendor"],"a":0,"why":"Separate company is one of the four approaches: the cloud work is placed in a separate organization rather than inside the existing one."},{"q":"Which statement correctly describes the prototyping phase of cloud migration?","o":["Checking functionality, performance and security after the move is complete","Analyzing dependencies, costs and risks to decide whether the application should move at all","Reserving all production compute, storage and network resources in the target cloud","A small-scale trial that exposes compatibility problems early"],"a":3,"why":"Prototyping comes after the strategy and before provisioning: a small trial that reveals compatibility problems while they are still cheap to fix."},{"q":"During a sale, only the e-mail confirmation feature of an order system is overloaded. Which design lets the team scale just that feature?","o":["Monolithic, because all order functions are interconnected inside one application","Microservices, because each service scales independently","Stand-alone, because it uses only the resources of the local machine","Web application with one server, because client-server needs no extra capacity"],"a":1,"why":"In a microservices design the notification service is its own service, so it can be scaled alone."}]},{"id":"l3","num":3,"title":"AWS Compute Services","deck":"Lecture 3 · Virtualization, EC2, Containers, Lambda","topics":["Virtualization","Amazon EC2","Auto Scaling","Docker and ECS","Lambda","Elastic Beanstalk"],"questions":[{"q":"An application runs on three EC2 instances. You want the number of servers to increase and decrease automatically with the load. Which feature is responsible?","o":["Amazon Elastic Container Registry","Auto Scaling","Elastic Load Balancer","EBS Snapshot"],"a":1,"why":"Auto Scaling changes the number of instances; the load balancer only distributes requests across the instances that exist."},{"q":"Which workload is MOST suitable for Spot Instances?","o":["The only authentication server that every user depends on","A single production database with no standby replica","An online payment website that must stay available around the clock","Data-processing jobs that can be interrupted and resumed later"],"a":3,"why":"AWS can reclaim Spot capacity at any time, so it suits work that tolerates interruption."},{"q":"What is the role of the hypervisor?","o":["Distributing incoming requests across several servers by health","Running code automatically in response to an event","Creating virtual machines and dividing the physical server's resources among them","Storing Docker images on AWS and managing access permissions"],"a":2,"why":"The hypervisor sits on the physical server and creates and manages the virtual machines on it."},{"q":"What is the main purpose of an EBS Snapshot?","o":["Converting a running instance into a container","Reducing Lambda cost when requests suddenly spike","Keeping a point-in-time backup copy of a volume's data","Distributing incoming requests evenly across running instances"],"a":2,"why":"A snapshot is a point-in-time copy of the volume, used for backup and restore."},{"q":"Which statement about containers versus virtual machines is correct?","o":["Every container must include its own complete guest operating system","A container can never run on an EC2 instance","Containers share the host operating system's kernel","A virtual machine runs without a hypervisor or any virtualization layer"],"a":2,"why":"Containers share the host kernel, which is why they are lighter and start faster than virtual machines."},{"q":"Which Dockerfile instruction specifies the base image to start from?","o":["CMD","WORKDIR","COPY","FROM"],"a":3,"why":"FROM sets the base image, for example python:3.12-slim."},{"q":"You have one image named my-store:v1 and you start three copies of the application from it. What happens?","o":["Each container needs its own Dockerfile","The image is deleted automatically after the first container starts","Three containers are created from the same image","You must build three different images to run three copies"],"a":2,"why":"An image is a template: one image can create any number of containers."},{"q":"After running docker run --rm my-app and the program finishes, what happens?","o":["The image is deleted and the container remains","Both the image and the container are deleted","Nothing is deleted and the container keeps running","The container is deleted and the image remains"],"a":3,"why":"The --rm flag removes the container when it exits; the image is untouched."},{"q":"Which service pulls the image from Amazon Elastic Container Registry and runs it as containers?","o":["Amazon Elastic Container Service","AWS Lambda","Elastic Load Balancer","Amazon Lightsail"],"a":0,"why":"The chain is image, then registry, then container service, then load balancer: ECR stores the image and ECS runs it."},{"q":"How is AWS Elastic Beanstalk classified?","o":["A serverless service that only runs functions","A DNS service that maps a domain name to an IP address","A block storage service","Platform as a Service"],"a":3,"why":"Beanstalk is a platform service for deploying web applications: you supply the code and settings and it prepares the environment."},{"q":"Which statement about Elastic Beanstalk is NOT correct?","o":["It means the application runs without any servers","You provide the application code and environment settings and it prepares the rest","It reduces the manual work needed to set up infrastructure and manages large parts of it","It helps provision resources such as a load balancer and Auto Scaling for the environment"],"a":0,"why":"Beanstalk still uses servers and other AWS resources; it manages them for you, which is not the same as serverless."},{"q":"What is the closest basis for AWS Lambda pricing?","o":["The number of requests, the execution time and the resources used","The number of Docker images stored in the registry","The number of EC2 instances running per hour in your account","A fixed monthly rent for a dedicated server"],"a":0,"why":"Lambda is pay per use: requests, duration and the configured memory and resources."},{"q":"A website receives images from users. You want code to process each image automatically as soon as it is uploaded to S3, without managing any server. What is the best solution?","o":["Lambda triggered by the S3 upload event","Amazon Elastic Container Registry to store and process the images","An Elastic Load Balancer combined with a Dockerfile","An EC2 instance that runs all the time and checks for new files"],"a":0,"why":"The S3 upload event invokes the function directly: event, then function, then result, with no server to manage."},{"q":"You want to host a small blog or portfolio with minimal setup. Which service fits best?","o":["Amazon Elastic Container Registry","Amazon Lightsail","AWS Batch","Elastic Load Balancer"],"a":1,"why":"Lightsail is aimed at small sites and simple projects that do not need the full set of AWS services."},{"q":"Which scenario suits AWS Batch?","o":["Storing Docker images with custom permissions per user","Hosting a simple personal blog with minimal setup","Routing visitor requests between several copies of a website","Running a large number of computational jobs in batches"],"a":3,"why":"Batch is built for large numbers of computational jobs that run and finish, not for serving live traffic."},{"q":"What does serverless mean for AWS Lambda?","o":["There are no physical servers anywhere in AWS","You are not responsible for managing the underlying servers","You must run the code on a hypervisor you set up yourself","The code runs on the end user's own device"],"a":1,"why":"Servers still exist; serverless means AWS runs and patches them and you never manage them."},{"q":"With Lambda, AWS handles security patching of the underlying infrastructure. What is still YOUR responsibility?","o":["Maintaining the hypervisor and the hardware beneath it","Updating the operating system of the physical server","The security of your code, permissions and configuration","Supplying the hardware devices inside the data center"],"a":2,"why":"The shared responsibility model leaves your code, its permissions and its configuration to you."},{"q":"Amazon Elastic Container Registry uses resource-based permissions. What does this mean?","o":["Permissions are decided only by the size of the image","You control who can access a repository and which actions are allowed","Images are stored on an EBS volume attached to an EC2 instance","Any AWS account can push and pull any image with no restrictions"],"a":1,"why":"Permissions are set on the repository: who may push, who may pull, and who has no access."},{"q":"Which statement best describes the relationship between EC2 and EBS?","o":["EBS provides block storage attached to EC2, like a hard disk","EBS runs containers inside EC2 and manages them","EBS is a serverless alternative to EC2 for running code","EBS directs incoming requests to EC2"],"a":0,"why":"EBS is persistent block storage that you attach to an instance, the way you attach a hard disk."},{"q":"A Docker application runs as three copies. You want to manage the containers and distribute requests among them. Which combination is best?","o":["The registry to distribute requests and a Dockerfile to run the copies","ECS to manage the containers and a load balancer to distribute requests","Lightsail alone, with no other service supporting it","An EBS snapshot to manage the copies and Lambda to store them"],"a":1,"why":"ECS runs and manages the containers; the elastic load balancer spreads traffic across them."}]},{"id":"l4","num":4,"title":"AWS Storage Services","deck":"Lecture 4 · Instance Store, EBS, S3, RDS, DynamoDB, Redshift","topics":["Instance Store","EBS","S3 and Glacier","RDS and Aurora","DynamoDB","Redshift","Storage Gateway"],"questions":[{"q":"A web application needs a scratch area for caches and buffers that can be rebuilt at any time. Which option fits best?","o":["An EBS snapshot kept with a long retention period","An Amazon Redshift cluster with several nodes","An S3 Glacier vault for archived objects","An EC2 Instance Store"],"a":3,"why":"Instance Store is temporary storage on the host and is exactly what temporary files, buffers and caches are for."},{"q":"What happens to the data on an Instance Store when its EC2 instance is terminated?","o":["It is lost","It stays available for the configured retention period","It is copied automatically to an EBS snapshot","It is moved to S3 Standard until the instance restarts"],"a":0,"why":"Instance stores are ephemeral: data survives a reboot but is lost when the instance hibernates or terminates."},{"q":"What happens to the data on an attached EBS volume when the EC2 instance stops?","o":["It remains","It is erased immediately","It is moved to S3 Glacier automatically","It is converted into an Instance Store"],"a":0,"why":"EBS is persistent: the data stays whether the instance stops or is terminated, which is why you back it up with snapshots."},{"q":"An EBS volume has two snapshots, one taken on day 1 and one on day 2. What does the day 2 snapshot back up?","o":["A complete copy of every block, including unchanged ones","Only the data changed since the last snapshot","Nothing until the volume is deleted","Only the volume's metadata"],"a":1,"why":"EBS snapshots are incremental: after the first, each one stores only what changed."},{"q":"An S3 object is made up of which three parts?","o":["A hypervisor, a host operating system and a guest operating system","Data, metadata and a key","A node, a shard and a block volume","A table, a row and an index"],"a":1,"why":"Object storage stores the data itself, its metadata, and the key that identifies it in the bucket."},{"q":"A company keeps seven-year-old compliance records that are rarely read. Which is the cheapest suitable choice?","o":["EC2 Instance Store on a large instance","An EBS volume attached to a running EC2 instance","S3 Standard with public access disabled","S3 Glacier"],"a":3,"why":"Glacier is the archive class: cheaper than Standard, and slower to retrieve, which suits records that are rarely read."},{"q":"S3 Standard stores objects across at least how many Availability Zones?","o":["One","Two","Three","Six"],"a":2,"why":"S3 Standard provides high availability with objects spread across at least three Availability Zones."},{"q":"Which statement comparing S3 Standard and S3 Glacier is correct?","o":["Both classes cost the same but differ in the region they use","Glacier is the most expensive class and offers the fastest access","Standard costs more; Glacier is cheaper and slower","Glacier is designed for data accessed many times every day"],"a":2,"why":"Standard is the most expensive class and the fastest; Glacier trades retrieval speed for a much lower price."},{"q":"Which of the following is NOT listed as supported by Amazon RDS in the lecture?","o":["MongoDB","Oracle","MySQL","PostgreSQL"],"a":0,"why":"RDS lists MySQL, Oracle, SQL Server and PostgreSQL; MongoDB is a NoSQL database and belongs with DynamoDB."},{"q":"Amazon Aurora creates six copies of the data across how many Availability Zones?","o":["Six","Four","Two","Three"],"a":3,"why":"Aurora keeps six copies across three Availability Zones, plus a backup on S3 and up to fifteen replicas."},{"q":"A production database serves mostly read requests and is becoming overloaded. Which RDS capability best addresses this?","o":["Replacing the database with AWS Storage Gateway","Moving the database files to an Instance Store","Archiving all tables into S3 Glacier every night","Replication using read replicas"],"a":3,"why":"Replication scales out read-heavy workloads by serving reads from replicas."},{"q":"A bad batch job corrupted data at 14:05 yesterday. The administrator wants the database as it was just before that. Which feature is needed?","o":["Point-in-time recovery","Columnar storage","S3 storage classes","An EC2 Instance Store"],"a":0,"why":"RDS backs up the database for a retention period you define and enables point-in-time recovery to a chosen moment."},{"q":"What does it mean that DynamoDB is serverless?","o":["Data is kept in memory only and never written to disk","You do not manage servers or an operating system","It must be installed on your own EC2 instances","There are no physical servers anywhere inside AWS"],"a":1,"why":"Serverless means the provider runs the servers and the operating system, so you manage neither."},{"q":"Where are DynamoDB data items stored and replicated, according to the lecture?","o":["On hard disks, inside a single Availability Zone","On Instance Stores, across six Availability Zones","On tape, across two Availability Zones","On solid state drives, across three Availability Zones"],"a":3,"why":"DynamoDB stores items on solid state drives and replicates them across three Availability Zones for availability and durability."},{"q":"A slide shows item 1 with Name, Profession and Race, and item 2 with Name, Age and Height. What does it illustrate?","o":["Columnar storage in a data warehouse","Foreign keys linking two relational tables","NoSQL items can have different attributes","A fixed schema enforced on every row"],"a":2,"why":"In a NoSQL table, items need not share the same attributes; that flexibility is what the example shows."},{"q":"Which AWS service is a fast, fully managed, petabyte-scale data warehouse?","o":["Amazon DynamoDB","Amazon RDS","Amazon Redshift","AWS Storage Gateway"],"a":2,"why":"Redshift is the data warehouse: petabyte scale, built for analytics with your existing business intelligence tools."},{"q":"Which two techniques give Redshift fast query performance?","o":["Instance Stores combined with incremental snapshots","Row-by-row scanning on one very large node","Columnar storage and distributing queries across multiple nodes","Glacier retrieval combined with S3 bucket permissions"],"a":2,"why":"Redshift uses columnar storage and parallelizes and distributes queries across multiple nodes."},{"q":"Why is a query such as the total of the Sales column over billions of rows fast in a columnar store?","o":["It reads every row completely and filters afterward","It reads only the Sales column","It replicates the table to fifteen read replicas first","It saves each row in a separate S3 bucket"],"a":1,"why":"Columnar storage reads only the columns the query needs; row storage would have to read whole rows."},{"q":"A company wants on-premises file shares backed by cloud storage, while keeping low-latency access for local applications. Which service fits?","o":["AWS Storage Gateway","Amazon DynamoDB, storing files as items","EC2 Instance Store attached to a local server","Amazon Redshift, loading the files as tables"],"a":0,"why":"Storage Gateway is the hybrid service: on-premises access to virtually unlimited cloud storage, with low latency for local applications."},{"q":"Which pairing of service and characteristic is correct?","o":["DynamoDB is a relational database engine","Glacier is archive storage","Instance Store keeps data after the instance is terminated","EBS Snapshot takes a full copy every single time"],"a":1,"why":"Glacier is the archive class. Instance Store is ephemeral, snapshots are incremental, and DynamoDB is NoSQL."}]},{"id":"l5","num":5,"title":"Web Services","deck":"Lecture 5 · Web Services, SOAP, REST, ElastiCache, Outposts","topics":["Web service vs API","WSDL","XML and JSON","SOAP vs REST","ElastiCache","Outposts"],"questions":[{"q":"A web service is best described as:","o":["A database engine that stores application data","Internet software that uses standardized messaging protocols and is offered from a provider's web server for clients to use","A programming language used to build websites","A desktop program installed on the client machine"],"a":1,"why":"The lecture defines web services as internet software using standardized messaging protocols, made available from an application service provider's web server for a client or another web-based program."},{"q":"Because web services are language-independent and platform-independent:","o":["They can only be written in Java","They require the client to share its IT infrastructure","They are not tied to one programming language or operating system","They must run on the same operating system as the client"],"a":2,"why":"Standardized protocols let different organizations and applications talk without sharing sensitive data or IT infrastructure, so the service is not tied to one language or operating system."},{"q":"In the restaurant analogy used in the lecture, the waiter represents:","o":["The kitchen","The client","The food order","The web service"],"a":3,"why":"The waiter carries your request to the kitchen and brings the result back, exactly as a web service sits between the client and the application."},{"q":"Which statement about the relationship between web services and APIs is correct?","o":["All APIs are web services","Web services and APIs are the same thing","A web service cannot be called through an API","All web services are APIs, but not all APIs are web services"],"a":3,"why":"The lecture states it directly: all web services are APIs, but not all APIs are web services."},{"q":"In the food delivery example, Google Maps and the delivery app communicate through the Google Maps API. What does that show?","o":["That the API stores the customer's order history","That a web service replaces the application's database","That the API acts as a mediator between two applications and lets them interact","That APIs require the two applications to share the same operating system"],"a":2,"why":"The API is the interface through which one application asks another for something and receives the answer."},{"q":"In the first step of how a web service works:","o":["The client sends a request that includes the details and data the web service requires","The server sends a response to the client","The server authenticates the request","The server compiles the application code"],"a":0,"why":"Step 1 is the client request, and the data can be in any common format such as JSON or XML."},{"q":"In the third step of how a web service works:","o":["The server sends the results back and the client application displays them in the form and style appropriate for the application","The server deletes the request after processing","The client chooses which server will answer","The client sends the same request again to confirm"],"a":0,"why":"The server returns the results and the client application decides how to display them."},{"q":"WSDL stands for Web Services Description Language and is:","o":["A programming language for writing web services","A database schema for storing service logs","A binary protocol used to compress messages","An XML document that contains the rules for communication among different software"],"a":3,"why":"WSDL is the XML document that describes how the service is accessed, its name, its parameters and return type, and its error messages."},{"q":"Which of the following is NOT part of what WSDL defines for a service?","o":["The monthly cost of using the service","The error messages displayed when accessing the data fails","The name of the service","The parameters needed to access the service and the return type"],"a":0,"why":"WSDL covers how the service is accessed, its name, parameters, return type and error messages, not pricing."},{"q":"REST is best described as:","o":["An architectural style that works over HTTP for communication","A data format based on angle-bracket tags","A protocol with strict standards for complex enterprise operations","A description language written in XML"],"a":0,"why":"REST is an architectural style over HTTP, while SOAP is a protocol with strict standards."},{"q":"SOAP messages are based on:","o":["CSV","XML","YAML","JSON"],"a":1,"why":"SOAP is XML based, which is why it is highly structured and typed."},{"q":"Which comparison between SOAP and REST is correct?","o":["Both use JSON and both require WSDL","REST transports data in standard XML format and always requires WSDL","SOAP generally uses JSON and does not require WSDL","SOAP uses XML and works with WSDL, while REST generally uses JSON and does not require WSDL"],"a":3,"why":"SOAP is XML based and works with WSDL; REST generally transports JSON, is based on a URI, and does not require WSDL."},{"q":"Which set of transport protocols does SOAP support, according to the comparison in the lecture?","o":["Only SMTP and XMPP","HTTP and HTTPS only","HTTP, HTTPS, SMTP and XMPP","Only HTTP"],"a":2,"why":"SOAP supports HTTP, HTTPS, SMTP and XMPP; REST works over HTTP and HTTPS."},{"q":"In SOAP, what does it mean that an operation is stateless?","o":["The server keeps a record of every previous request from the client","The client must reconnect before every request","Each request contains enough information about the state of the client, so the server does not need to save it, which increases speed","The server refuses repeated requests"],"a":2,"why":"Stateless means the client carries its own state in each request; stateful means the server tracks the information received from the client."},{"q":"How does caching help a RESTful API?","o":["It converts JSON responses into XML","It improves performance by reducing the number of requests sent to the server","It replaces the need for HTTP methods","It encrypts the response"],"a":1,"why":"Caching serves repeated answers without going back to the server, which reduces the number of requests."},{"q":"Which HTTP methods does a RESTful service use?","o":["OPEN, READ, WRITE and CLOSE","SEND, FETCH, PUSH and PULL","GET, POST, PUT and DELETE","SELECT, INSERT, UPDATE and DELETE"],"a":2,"why":"REST uses the HTTP verbs GET, POST, PUT and DELETE."},{"q":"According to the comparison table, which pairing is correct?","o":["SOAP is designed with mobile devices in mind; REST with large enterprise applications","Both are designed mainly for mobile devices","Both are designed mainly for batch processing","REST is designed with mobile devices in mind; SOAP with large enterprise applications"],"a":3,"why":"SOAP is aimed at large enterprise systems and REST at mobile devices; REST is also less structured and more common in web and mobile apps."},{"q":"What is Amazon ElastiCache?","o":["A block storage service for EC2 instances","A fully managed in-memory caching service that reduces the load on databases and backend systems","A data warehouse for analytics","A serverless function service"],"a":1,"why":"ElastiCache is a fully managed in-memory cache that speeds up read-intensive workloads and reduces database latency."},{"q":"Which ElastiCache engine works with complex data types such as sorted sets, hashes, bitmaps and lists?","o":["Redis","DynamoDB","Memcached","Redshift"],"a":0,"why":"ElastiCache for Redis supports complex data types; Memcached is meant to serve as an in-memory key-value cache or data store."},{"q":"What does AWS Outposts let a company do?","o":["Replace its network with AWS networking hardware only","Run AWS infrastructure on-premises and treat its own facility as an extension of its cloud-based virtual private cloud","Move all of its data to S3 Glacier","Run Lambda functions without any AWS account"],"a":1,"why":"Outposts provides racks of AWS compute and storage on-premises, so the same APIs, tools and infrastructure are used across on-premises and the cloud."}]},{"id":"l6","num":6,"title":"AWS SageMaker","deck":"Lecture 6 · Machine Learning in the AWS Cloud","topics":["SageMaker tools","ML process","Lifecycle phases","Training","Deployment","Validation"],"questions":[{"q":"Amazon SageMaker is best described as:","o":["A relational database service","A cloud-based machine learning platform to create, design, train, tune and deploy models in a production-ready hosted environment","A container registry for Docker images","A content delivery network for static websites"],"a":1,"why":"That is the lecture's definition: a cloud-based machine learning platform covering the whole model lifecycle."},{"q":"Which SageMaker tool trains models on a dataset and ranks each algorithm by accuracy?","o":["Data Wrangler","Autopilot","Ground Truth","Debugger"],"a":1,"why":"Autopilot automatically tests algorithms on your data and ranks them by accuracy."},{"q":"A data science team spends too much time cleaning missing values and formatting dates in a raw 500 GB dataset. Which tool addresses this?","o":["SageMaker Autopilot","SageMaker Data Wrangler","SageMaker Pipelines","SageMaker Debugger"],"a":1,"why":"Data Wrangler speeds up data preparation, which is exactly the cleaning and formatting work described."},{"q":"The machine learning process is broken into three parts. Which are they?","o":["Encoding, scaling and normalization","Training, testing and deployment","Decision process, error function and model optimization","Collection, storage and reporting"],"a":2,"why":"The lecture splits the process into the decision process, the error function and model optimization."},{"q":"What does the error function do?","o":["It decides which algorithm to use","It stores the training dataset","It deploys the model to an endpoint","It evaluates the accuracy of the model's predictions by comparing them with known examples"],"a":3,"why":"The error function compares the model's outputs with known examples to assess performance and show where to improve."},{"q":"A model estimates a house price of 400,000 and the actual sale price was 450,000. Which part of the machine learning process does the 50,000 margin of error belong to?","o":["Model optimization","Decision process","Error function","Deployment"],"a":2,"why":"The gap between the actual and the predicted value is measured by the error function."},{"q":"What happens during model optimization?","o":["The algorithm iteratively adjusts its weights based on the gap between known examples and its estimates","The dataset is labeled by hand","The features are deleted from the dataset","The model is copied to another region"],"a":0,"why":"Optimization is the evaluate-and-optimize cycle: adjust the weights, measure again, repeat until accuracy is acceptable."},{"q":"Which three phases make up the machine learning lifecycle with SageMaker?","o":["Generation of example data, training and deployment","Ingestion, archiving and deletion","Encoding, clustering and visualization","Design, marketing and support"],"a":0,"why":"SageMaker structures the lifecycle as generating example data, training the model, then deploying it."},{"q":"A team uses Amazon Ground Truth to coordinate the manual labeling of 10,000 raw medical X-ray images. Which phase of the lifecycle is this?","o":["Training","Generation of example data","Deployment","Model validation"],"a":1,"why":"Labeling is part of preparing the data, which belongs to the generation of example data phase."},{"q":"Where does SageMaker expect the training data to be stored?","o":["In an EC2 Instance Store","In the notebook's local disk","In an Amazon S3 bucket","In AWS Storage Gateway"],"a":2,"why":"Developers define data locations in Amazon S3 buckets, and notebook instances read the data from there."},{"q":"A team packages a highly custom mathematical model written in a niche framework so it can run inside AWS. Which SageMaker capability makes this possible?","o":["Support for custom algorithms packaged as Docker container images","Batch inference","Autopilot","Ground Truth"],"a":0,"why":"SageMaker supports custom algorithms packaged as container images, so any framework can be brought in."},{"q":"How many widely used machine learning algorithms does SageMaker provide for training?","o":["Exactly five","More than a thousand","Exactly three","More than fifteen"],"a":3,"why":"SageMaker provides more than fifteen built-in algorithms, including K-means, linear regression and logistic regression."},{"q":"A team wants a model retrained automatically whenever a new dataset lands in an S3 bucket, and deployed immediately after training without manual clicks. Which tool fits?","o":["SageMaker Debugger","Data Wrangler","Autopilot","SageMaker Pipelines"],"a":3,"why":"Pipelines orchestrate and automate the end-to-end workflow of building, training and deploying models."},{"q":"A data scientist needs real-time loss metrics and GPU memory utilization while a deep neural network is training. Which tool fits?","o":["SageMaker Debugger","Ground Truth","CloudWatch dashboards on the deployed endpoint","SageMaker Pipelines"],"a":0,"why":"Debugger monitors the metrics of neural networks during training, giving real-time insight into performance and resource usage."},{"q":"What is the purpose of SageMaker hyperparameter tuning?","o":["To store the model artifacts","To split live traffic between two endpoints","To optimize the model settings for improved performance","To label the training images"],"a":2,"why":"Hyperparameter tuning searches the model settings to improve performance."},{"q":"Which of the following does SageMaker's deployment phase provide?","o":["Automatic management and scaling of the underlying infrastructure, deployment across Availability Zones, health checks and secure HTTPS endpoints","Manual management of the GPU servers by the customer","A relational database for the predictions","A labeling interface for raw data"],"a":0,"why":"Deployment covers managed and scaled infrastructure, multiple Availability Zones, health checks, HTTPS endpoints and CloudWatch monitoring."},{"q":"Which service is used to monitor production performance of a deployed SageMaker model?","o":["Amazon Ground Truth","SageMaker Data Wrangler","Amazon CloudWatch","Amazon S3"],"a":2,"why":"CloudWatch metrics monitor the production endpoint's performance and resource usage."},{"q":"A team wants to split traffic 90/10 between an old recommendation model and a newly trained one to see which performs better with live users. Which validation method is this?","o":["K-fold validation","Online testing with live data","Holdout set","Hyperparameter tuning"],"a":1,"why":"Online testing deploys the models to the endpoint and directs live traffic to them."},{"q":"A data scientist uses 80% of the dataset for training and keeps 20% hidden to evaluate the model. Which validation method is this?","o":["Online testing with live data","Cross-region replication","K-fold validation","Holdout set"],"a":3,"why":"The held-back portion is the holdout set, used to evaluate the model on data it never trained on."},{"q":"In k-fold validation with five folds, how many training iterations are performed and what is used for validation in each one?","o":["Two iterations, validating on half the data each time","Five iterations, each training and validating on the same fold","One iteration, validating on all five folds","Five iterations, each validating on one fold and training on the other four"],"a":3,"why":"Each fold takes its turn as the validation set while the remaining k minus one folds are used for training."}]},{"id":"l7","num":7,"title":"LLMs and AWS Bedrock","deck":"Lecture 7 · Generative Models, Transformers, Amazon Bedrock","topics":["Generative models","Transformer","Self-attention","Foundation models","Agents","RAG","Guardrails"],"questions":[{"q":"What is the defining job of a discriminative model?","o":["It learns how the data itself is created","It generates new samples that look like the training data","It compresses the data into a latent space","It learns the boundary between classes and answers which class an input belongs to"],"a":3,"why":"Discriminative models learn decision boundaries, like telling a cat from a dog; generative models learn how the data is created."},{"q":"A model trained on images of cats produces new, realistic-looking cat images. This is:","o":["A regression model","A generative model","A clustering model","A discriminative model"],"a":1,"why":"Generative models answer how to create new data points that look like the data they have seen."},{"q":"A generative adversarial network consists of:","o":["A query and a key","An encoder and a decoder","A holdout set and a training set","A generator and a discriminator that compete with each other"],"a":3,"why":"The generator produces data and the discriminator judges real from fake; the competition makes the output realistic."},{"q":"Variational autoencoders generate new samples by:","o":["Sampling from a learned probabilistic latent space","Copying the nearest training example","Predicting the next word in a sentence","Competing a generator against a discriminator"],"a":0,"why":"A variational autoencoder learns a probabilistic latent space and generates by sampling from it."},{"q":"What do autoregressive models do?","o":["They cluster the data into groups","They reduce the number of dimensions in the data","They predict the next data point based on the previous ones","They compare two datasets for equality"],"a":2,"why":"Autoregressive models, including large language models such as GPT, predict the next element from the preceding ones."},{"q":"What does input embedding do in a transformer?","o":["It adds the position of each word to the sentence","It computes the attention weights","It generates the final answer","It converts input tokens into numerical vector representations"],"a":3,"why":"Embedding turns each token into a vector, which is the form the model works with."},{"q":"Why is positional encoding added to the embeddings?","o":["To translate the sentence into another language","To reduce the size of the vectors","To remove duplicate words","To tell the model the position of each word in the sentence"],"a":3,"why":"Embedding says which word it is; positional encoding says where the word sits, so the final representation is embedding plus positional encoding."},{"q":"What does the self-attention mechanism compute?","o":["How much each word relates to every other word in the sentence","The size of the training dataset","The probability of the whole sentence being correct","The number of layers in the network"],"a":0,"why":"Self-attention scores each word against every other word so the model can build a context-aware representation."},{"q":"In the query, key and value vectors, which one answers the question what am I looking for?","o":["Query","Positional encoding","Value","Key"],"a":0,"why":"Query is what the token is looking for, key is what a token offers, and value is what it gives if selected."},{"q":"How is an attention score between two tokens computed?","o":["By the dot product of one token's query with the other token's key","By dividing their value vectors","By adding their embeddings","By multiplying their positional encodings"],"a":0,"why":"The score comes from the query of one token matched against the keys of all the words, and a higher score means more relevance."},{"q":"What does the softmax step do with the attention scores?","o":["It doubles every score","It converts them into integers","It normalizes them into weights between zero and one","It deletes the lowest scores"],"a":2,"why":"Softmax turns raw scores into weights between 0 and 1 that say how much attention each word gets."},{"q":"How is the contextual embedding of a word produced?","o":["By concatenating all the keys","By taking the value vector of that word only","By multiplying each value vector by its attention weight and summing the results","By averaging the raw embeddings without weights"],"a":2,"why":"The weighted sum of the value vectors gives a context-aware representation of the word."},{"q":"In the attention formula, what does the square root of d_k do?","o":["It normalizes the input embeddings","It determines the vocabulary size","It scales the query-key products before softmax","It sets the number of attention heads"],"a":2,"why":"The attention formula is softmax of Q K transpose divided by the square root of d_k, multiplied by V; the square root term is the scaling factor."},{"q":"In the transformer, what does the encoder do?","o":["It generates the output tokens one at a time","It reads the whole input in parallel and produces a memory","It applies the guardrails","It stores the training data"],"a":1,"why":"The encoder reads the entire input in parallel and produces a memory, which the decoder attends to."},{"q":"Which components make up a transformer, according to the lecture?","o":["Only attention, feed-forward layers, residual connections and normalization","Convolutional layers and pooling layers","Recurrent cells and an embedding table only","Recurrence and convolution layers"],"a":0,"why":"The transformer contains only attention, feed-forward layers, residual connections and normalization: no recurrence and no convolution."},{"q":"What does multi-head attention add over single self-attention?","o":["It removes the need for positional encoding","It reduces the model to one layer","It converts the model into a recurrent network","It runs several attention operations in parallel with different query, key and value matrices, then concatenates the outputs and applies a linear transform"],"a":3,"why":"Multiple heads learn different kinds of relationships in parallel, and their outputs are concatenated and linearly transformed."},{"q":"A large language model is:","o":["A search engine index","A small rule-based chatbot","A very large deep learning model pre-trained on vast amounts of data","A database of answers written by people"],"a":2,"why":"LLMs are very large deep learning models pre-trained on large amounts of text, built on the transformer."},{"q":"What is Amazon Bedrock?","o":["A container registry for machine learning images","A fully managed service offering a choice of foundation models from leading AI companies through a single API","A relational database for AI applications","A service that only trains models from scratch on your data"],"a":1,"why":"Bedrock gives one API to many foundation models and is serverless, so you manage no infrastructure."},{"q":"How does Bedrock differ from SageMaker?","o":["Bedrock trains models and SageMaker only stores them","They are the same service under two names","SageMaker is serverless and Bedrock is not","Bedrock focuses on building generative AI applications on foundation models, while SageMaker focuses on building and training machine learning models"],"a":3,"why":"Bedrock gives access to foundation models for generative AI applications; SageMaker provides the tools and infrastructure to build and train models."},{"q":"Which Amazon foundation models does the lecture name for text generation and for turning text into numerical representations?","o":["Nova Canvas and Nova Reel","Titan Text and Titan Embeddings","Stable Diffusion and Mistral","Claude and Llama"],"a":1,"why":"Amazon's own Titan models include Titan Text for generating text and Titan Embeddings for translating text into numerical representations."},{"q":"What do Agents for Amazon Bedrock do?","o":["They replace the foundation model with a smaller model","They automate complex multistep tasks for a model without requiring the developer to write all the code for each step","They only translate text between languages","They store the training datasets"],"a":1,"why":"Agents create prompts from developer instructions, API schemas and knowledge base descriptions, then orchestrate and execute multistep tasks."},{"q":"Retrieval augmented generation works in which order?","o":["Fine-tune the model, then delete the data","Take the user question, retrieve relevant information, augment the prompt with it, then generate the response","Train the model, then label the data","Generate the answer, then retrieve the sources"],"a":1,"why":"RAG retrieves relevant information from external sources and adds it to the prompt before the model answers."},{"q":"How does fine-tuning differ from retrieval augmented generation?","o":["Fine-tuning further trains or customizes the model; RAG retrieves external information at question time","RAG only works with images","Fine-tuning retrieves external information; RAG further trains the model","They are the same technique"],"a":0,"why":"Fine-tuning changes the model itself with your data; RAG leaves the model alone and brings the right information into the prompt."},{"q":"What are Guardrails for Amazon Bedrock for?","o":["Compressing the prompt","Storing the foundation models","Keeping a consistent level of AI safety: blocking undesirable topics, filtering harmful content and redacting personal information","Speeding up model inference"],"a":2,"why":"Guardrails apply responsible AI policies across applications, including redacting personally identifiable information such as names, phone numbers and card numbers."}]}]};</script>
+<script>
+(function () {
+  "use strict";
+  var LECTURES = window.CC_DATA.lectures;
+  var KEY = "ccq.v1";
+  var store = load();
+  var session = null;
+
+  var $ = function (s) { return document.querySelector(s); };
+  var el = function (tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt != null) n.textContent = txt;
+    return n;
+  };
+
+  function load() {
+    try { var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : { answers: {} }; }
+    catch (e) { return { answers: {} }; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+  }
+  function qid(lid, i) { return lid + ":" + i; }
+  function answerOf(lid, i) { return store.answers[qid(lid, i)]; }
+  function isRight(lid, i) {
+    var a = answerOf(lid, i);
+    var q = LECTURES.filter(function (L) { return L.id === lid; })[0].questions[i];
+    return a != null && a === q.a;
+  }
+  function flat() {
+    var out = [];
+    LECTURES.forEach(function (L) {
+      L.questions.forEach(function (q, i) { out.push({ lid: L.id, i: i, q: q, L: L }); });
+    });
+    return out;
+  }
+  function totalQ() { return flat().length; }
+  function answeredCount() { return Object.keys(store.answers).length; }
+  function correctCount() {
+    return flat().filter(function (x) { return isRight(x.lid, x.i); }).length;
+  }
+
+  /* ---------------- home ---------------- */
+  function renderStats() {
+    var t = totalQ(), a = answeredCount(), c = correctCount();
+    $("#sTotal").textContent = t;
+    $("#sLect").textContent = LECTURES.length;
+    $("#sDone").textContent = a;
+    $("#sAcc").textContent = a ? Math.round((c / a) * 100) + "%" : "—";
+    $("#chipCount").textContent = a + " / " + t;
+  }
+
+  function renderCards() {
+    var grid = $("#grid");
+    grid.innerHTML = "";
+    LECTURES.forEach(function (L) {
+      var card = el("button", "card");
+      card.type = "button";
+      card.setAttribute("aria-label", "Start " + L.title);
+      card.appendChild(el("span", "num", String(L.num)));
+
+      var h = el("h3", null, L.title); card.appendChild(h);
+      card.appendChild(el("p", "deck", L.deck));
+
+      var tags = el("div", "tags");
+      L.topics.forEach(function (t) { tags.appendChild(el("span", "tag", t)); });
+      card.appendChild(tags);
+
+      var answered = L.questions.filter(function (q, i) { return answerOf(L.id, i) != null; }).length;
+      var right = L.questions.filter(function (q, i) { return isRight(L.id, i); }).length;
+
+      var foot = el("div", "card-foot");
+      var ring = el("div", "ring mini");
+      var bar = el("div", "bar");
+      var fill = el("i");
+      fill.style.width = Math.round((answered / L.questions.length) * 100) + "%";
+      bar.appendChild(fill);
+      ring.appendChild(bar);
+      foot.appendChild(ring);
+      foot.appendChild(el("span", null, L.questions.length + " questions · " + right + " correct"));
+      card.appendChild(foot);
+
+      card.addEventListener("click", function () {
+        startSession({ mode: "lecture", lectureId: L.id });
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------------- session ---------------- */
+  function startSession(opts) {
+    var ids;
+    if (opts.mode === "lecture") {
+      var L = LECTURES.filter(function (x) { return x.id === opts.lectureId; })[0];
+      ids = L.questions.map(function (_, i) { return { lid: L.id, i: i }; });
+    } else if (opts.mode === "review") {
+      ids = opts.ids;
+    } else {
+      ids = shuffle(flat()).slice(0, 20).map(function (x) { return { lid: x.lid, i: x.i }; });
+    }
+    session = { mode: opts.mode, lectureId: opts.lectureId || null, ids: ids, pos: 0, title: opts.title };
+    $("#home").classList.add("hidden");
+    $("#summary").classList.add("hidden");
+    $("#quiz").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    renderQuestion();
+  }
+
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function current() {
+    var ref = session.ids[session.pos];
+    var L = LECTURES.filter(function (x) { return x.id === ref.lid; })[0];
+    return { L: L, q: L.questions[ref.i], lid: ref.lid, i: ref.i };
+  }
+
+  function renderQuestion() {
+    var c = current();
+    var n = session.ids.length;
+    $("#quizTitle").textContent = session.mode === "lecture" ? ("Lecture " + c.L.num + " · " + c.L.title) : (session.mode === "review" ? "Review of missed questions" : "Random mix");
+    $("#quizCount").textContent = (session.pos + 1) + " / " + n;
+    $("#barFill").style.width = ((session.pos) / n * 100) + "%";
+
+    $("#qLect").textContent = "Lecture " + c.L.num;
+    $("#qPos").textContent = "Question " + (session.pos + 1) + " of " + n;
+    $("#qText").textContent = c.q.q;
+
+    var opts = $("#opts");
+    opts.innerHTML = "";
+    var keys = ["A", "B", "C", "D"];
+    var chosen = answerOf(c.lid, c.i);
+    c.q.o.forEach(function (text, idx) {
+      var b = el("button", "opt");
+      b.type = "button";
+      b.appendChild(el("span", "k", keys[idx]));
+      b.appendChild(el("span", "t", text));
+      if (chosen != null) {
+        b.disabled = true;
+        if (idx === c.q.a) b.classList.add("right");
+        else if (idx === chosen) b.classList.add("wrong");
+        else b.classList.add("dim");
+      } else {
+        b.addEventListener("click", function () { answer(c, idx); });
+      }
+      opts.appendChild(b);
+    });
+
+    var fb = $("#fb");
+    fb.className = "fb";
+    fb.innerHTML = "";
+    if (chosen != null) showFeedback(c, chosen);
+
+    $("#next").textContent = session.pos === n - 1 ? "See results" : "Next";
+    $("#next").focus({ preventScroll: true });
+  }
+
+  function answer(c, idx) {
+    store.answers[qid(c.lid, c.i)] = idx;
+    save();
+    var buttons = $("#opts").children;
+    for (var k = 0; k < buttons.length; k++) {
+      var b = buttons[k];
+      b.disabled = true;
+      b.onclick = null;
+      if (k === c.q.a) b.classList.add("right");
+      else if (k === idx) b.classList.add("wrong");
+      else b.classList.add("dim");
+    }
+    showFeedback(c, idx);
+    renderStats();
+  }
+
+  function showFeedback(c, idx) {
+    var fb = $("#fb");
+    var ok = idx === c.q.a;
+    fb.className = "fb show " + (ok ? "ok" : "no");
+    fb.innerHTML = "";
+    fb.appendChild(el("b", null, ok ? "Correct" : "Not quite"));
+    if (!ok) {
+      var keys = ["A", "B", "C", "D"];
+      var ans = el("div", "ansline");
+      ans.appendChild(el("span", "akey", keys[c.q.a]));
+      ans.appendChild(el("span", "atext", c.q.o[c.q.a]));
+      fb.appendChild(ans);
+    }
+    fb.appendChild(el("p", null, c.q.why));
+  }
+
+  function next() {
+    if (session.pos < session.ids.length - 1) {
+      session.pos++;
+      renderQuestion();
+      $("#barFill").style.width = (session.pos / session.ids.length * 100) + "%";
+    } else {
+      $("#barFill").style.width = "100%";
+      showSummary();
+    }
+  }
+
+  function showSummary() {
+    var ids = session.ids;
+    var right = ids.filter(function (r) { return isRight(r.lid, r.i); }).length;
+    var n = ids.length;
+    var pct = Math.round((right / n) * 100);
+    var missed = ids.filter(function (r) { return !isRight(r.lid, r.i); });
+
+    $("#quiz").classList.add("hidden");
+    $("#summary").classList.remove("hidden");
+    $("#scoreNum").innerHTML = "";
+    $("#scoreNum").appendChild(document.createTextNode(right + "/" + n));
+    var span = el("span", "pct", pct + "%");
+    $("#scoreNum").appendChild(span);
+    $("#sumTitle").textContent = pct >= 80 ? "Solid." : pct >= 50 ? "Getting there." : "Worth another pass.";
+    $("#sumText").textContent = missed.length
+      ? missed.length + " question" + (missed.length > 1 ? "s" : "") + " to revisit. They stay saved in this browser, so you can review just those."
+      : "Nothing missed in this set.";
+
+    var acts = $("#sacts");
+    acts.innerHTML = "";
+    if (missed.length) {
+      var b1 = el("button", "btn primary", "Review missed (" + missed.length + ")");
+      b1.type = "button";
+      b1.addEventListener("click", function () {
+        startSession({ mode: "review", ids: missed });
+      });
+      acts.appendChild(b1);
+    }
+    var b2 = el("button", "btn ghost", "Run it again");
+    b2.type = "button";
+    b2.addEventListener("click", function () {
+      if (session.mode === "lecture") {
+        session.ids.forEach(function (r) { delete store.answers[qid(r.lid, r.i)]; });
+        save(); renderStats(); renderCards();
+        startSession({ mode: "lecture", lectureId: session.lectureId });
+      } else if (session.mode === "review") {
+        startSession({ mode: "review", ids: session.ids });
+      } else {
+        startSession({ mode: "mix" });
+      }
+    });
+    acts.appendChild(b2);
+    var b3 = el("button", "btn ghost", "All lectures");
+    b3.type = "button";
+    b3.addEventListener("click", goHome);
+    acts.appendChild(b3);
+    window.scrollTo(0, 0);
+  }
+
+  function goHome() {
+    session = null;
+    $("#quiz").classList.add("hidden");
+    $("#summary").classList.add("hidden");
+    $("#home").classList.remove("hidden");
+    renderStats(); renderCards();
+    var target = document.getElementById("lectures");
+    if (target) target.scrollIntoView({ block: "start" });
+  }
+
+  /* ---------------- hero canvas ---------------- */
+  function network() {
+    var cv = document.getElementById("net");
+    if (!cv) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var ctx = cv.getContext("2d");
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = 0, h = 0, pts = [], raf = null;
+
+    function size() {
+      var r = cv.parentElement.getBoundingClientRect();
+      w = r.width; h = r.height;
+      cv.width = Math.floor(w * dpr); cv.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.max(26, Math.min(64, Math.round(w / 26)));
+      pts = [];
+      for (var i = 0; i < count; i++) {
+        pts.push({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22,
+          r: Math.random() * 1.6 + 0.8
+        });
+      }
+    }
+
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -20) p.x = w + 20; if (p.x > w + 20) p.x = -20;
+        if (p.y < -20) p.y = h + 20; if (p.y > h + 20) p.y = -20;
+      }
+      for (var a = 0; a < pts.length; a++) {
+        for (var b = a + 1; b < pts.length; b++) {
+          var dx = pts[a].x - pts[b].x, dy = pts[a].y - pts[b].y;
+          var d2 = dx * dx + dy * dy;
+          if (d2 < 21000) {
+            var o = (1 - d2 / 21000) * 0.32;
+            ctx.strokeStyle = "rgba(34,211,238," + o.toFixed(3) + ")";
+            ctx.lineWidth = 0.7;
+            ctx.beginPath(); ctx.moveTo(pts[a].x, pts[a].y); ctx.lineTo(pts[b].x, pts[b].y); ctx.stroke();
+          }
+        }
+      }
+      for (var k = 0; k < pts.length; k++) {
+        ctx.beginPath();
+        ctx.arc(pts[k].x, pts[k].y, pts[k].r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(103,232,249,.55)";
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    size();
+    frame();
+    window.addEventListener("resize", function () {
+      cancelAnimationFrame(raf);
+      size();
+      frame();
+    });
+  }
+
+  /* ---------------- wire up ---------------- */
+  function boot() {
+    renderStats();
+    renderCards();
+    network();
+
+    $("#startL1").addEventListener("click", function () { startSession({ mode: "lecture", lectureId: LECTURES[0].id }); });
+    $("#startMix").addEventListener("click", function () { startSession({ mode: "mix" }); });
+    $("#navMix").addEventListener("click", function () { startSession({ mode: "mix" }); });
+    $("#navLect").addEventListener("click", function () {
+      $("#quiz").classList.add("hidden"); $("#summary").classList.add("hidden");
+      $("#home").classList.remove("hidden");
+      document.getElementById("lectures").scrollIntoView({ block: "start" });
+    });
+    $("#back").addEventListener("click", goHome);
+    $("#next").addEventListener("click", next);
+
+    document.addEventListener("keydown", function (e) {
+      if ($("#quiz").classList.contains("hidden")) return;
+      if (e.key >= "1" && e.key <= "4") {
+        var idx = parseInt(e.key, 10) - 1;
+        var c = current();
+        if (answerOf(c.lid, c.i) == null && idx < c.q.o.length) answer(c, idx);
+      } else if (e.key === "Enter" || e.key === " ") {
+        if (document.activeElement && document.activeElement.tagName === "BUTTON" &&
+            document.activeElement.classList.contains("opt")) return;
+        e.preventDefault();
+        next();
+      }
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>
