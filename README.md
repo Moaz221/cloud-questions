@@ -1,16 +1,18 @@
 # Cloud Computing question bank
 
-172 questions across all 7 Cloud Computing lectures, written in the format of the Dr's exam papers: numbered "Choose the best answer" MCQs with a/b/c/d, fill-in-the-blank stems, and "All / None of the mentioned" distractors.
+206 questions across all 7 Cloud Computing lectures, written in the format of the Dr's exam papers: numbered "Choose the best answer" MCQs with a/b/c/d, fill-in-the-blank stems, and "All / None of the mentioned" distractors.
 
 | Lecture | Questions |
 | --- | --- |
-| 1 — Computing Paradigms | 23 |
-| 2 — Cloud Architecture & Management | 20 |
-| 3 — AWS Compute Services | 23 |
-| 4 — AWS Storage Services | 26 |
+| 1 — Computing Paradigms | 32 |
+| 2 — Cloud Architecture & Management | 29 |
+| 3 — AWS Compute Services | 35 |
+| 4 — AWS Storage Services | 30 |
 | 5 — Web Services | 24 |
 | 6 — AWS SageMaker | 27 |
 | 7 — AWS Bedrock & LLMs | 29 |
+
+Lectures 1–4 also carry the questions that sit inside the lecture files themselves (their multiple-choice banks), with the lecture's own wording and answers. Lectures 5–7 have no question bank in their folders, so those questions are written in the same format and register.
 
 Site: https://moaz221.github.io/cloud-questions/
 
